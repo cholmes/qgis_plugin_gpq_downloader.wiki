@@ -8,13 +8,13 @@ Most distributions of QGIS for Windows have support for GeoParquet. If you're us
 
 ## Conda
 
-The clearest way to install QGIS with Parquet support for Linux and OS/X is via the conda package manager.
+The clearest way to install QGIS with Parquet support for Linux and OS/X is via the conda package manager. You can also install DuckDB for the  [plugin](https://plugins.qgis.org/plugins/)
 
 From the terminal, run:
 
 ```
 conda config --add channels conda-forge
-conda install qgis libgdal-arrow-parquet
+conda install qgis libgdal-arrow-parquet duckdb
 ```
 
 Then you can run `qgis` from the terminal.
@@ -25,9 +25,22 @@ Unfortunately the default QGIS install for OS/X does not have support for Parque
 
 It seems like support has gotten held up with a bigger shift to [move the QGIS Mac builds to conda](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/270).
 
+In the meantime use Conda as describe above. Or another option that's potentially easier is Pixi:
+
+Install [pixi](https://pixi.sh/latest/)
+
+```
+pixi init qgis-env
+cd qgis-env
+pixi add qgis libgdal-arrow-parquet duckdb
+pixi shell
+```
+
+Then you can run `qgis` from the terminal.
+
 ## Linux
 
-Conda is the easiest way to install QGIS with Parquet support on Linux, as detailed above. 
+Conda or Pixi is the easiest way to install QGIS with Parquet support on Linux, as detailed above. 
 
 Additionally, there is a Flatpak QGIS package that includes support for Parquet:
 
